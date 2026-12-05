@@ -40,6 +40,12 @@ body {
   padding: 24px 16px;
 }
 
+#root {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
 .app-shell {
   width: 100%;
   max-width: 680px;
@@ -88,73 +94,71 @@ body {
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
 }
 
-.card[hidden] {
-  display: none;
-}
-
 .section-title {
   font-size: 1.15rem;
   font-weight: 700;
   margin-bottom: 16px;
 }
 
-.mode-grid {
+/* Menu Utama (Prisma & Latihan Perkalian) */
+.menu-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-  margin-bottom: 22px;
+  gap: 14px;
 }
 
-.mode-option {
+.menu-card {
+  appearance: none;
+  font-family: inherit;
+  color: var(--text);
+  text-align: left;
   cursor: pointer;
-  display: block;
-}
-
-.mode-option-wide {
-  grid-column: 1 / -1;
-}
-
-.mode-option input {
-  position: absolute;
-  opacity: 0;
-  pointer-events: none;
-}
-
-.mode-card {
   display: flex;
   align-items: center;
   gap: 14px;
-  padding: 14px 16px;
+  padding: 18px 16px;
   border-radius: var(--radius-sm);
   background: var(--surface-elevated);
   border: 1px solid var(--border);
   transition: border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease, transform 0.12s ease;
 }
 
-.mode-card:hover {
-  border-color: var(--border-strong);
-}
-
-.mode-option input:focus-visible + .mode-card {
-  outline: 2px solid var(--primary-hover);
-  outline-offset: 2px;
-}
-
-.mode-option input:checked + .mode-card {
+.menu-card:hover:not(:disabled) {
   border-color: var(--primary-hover);
   background: rgba(99, 102, 241, 0.14);
-  box-shadow: 0 0 0 1px var(--primary-hover), 0 8px 20px var(--primary-glow);
+  box-shadow: 0 8px 20px var(--primary-glow);
+  transform: translateY(-2px);
+}
+
+.menu-card.is-disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.badge-soon {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 2px 7px;
+  margin-left: 6px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.16);
+  color: var(--text-muted);
+  border: 1px solid var(--border-strong);
+  vertical-align: middle;
 }
 
 .mode-symbol {
-  width: 42px;
-  height: 42px;
+  width: 44px;
+  height: 44px;
   border-radius: 10px;
   background: var(--bg-accent);
   border: 1px solid var(--border);
   display: grid;
   place-items: center;
-  font-size: 1.35rem;
+  font-size: 1.4rem;
   font-weight: 700;
   color: var(--primary-hover);
   flex-shrink: 0;
@@ -163,12 +167,12 @@ body {
 .mode-info {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 3px;
 }
 
 .mode-name {
   font-weight: 700;
-  font-size: 0.98rem;
+  font-size: 1rem;
 }
 
 .mode-desc {
@@ -176,6 +180,59 @@ body {
   color: var(--text-muted);
 }
 
+/* Pilihan Jumlah Soal (10 - 50) */
+.screen-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.count-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.count-card {
+  appearance: none;
+  font-family: inherit;
+  color: var(--text);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 20px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  transition: border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease, transform 0.12s ease;
+}
+
+.count-card:hover {
+  border-color: var(--primary-hover);
+  background: rgba(99, 102, 241, 0.16);
+  box-shadow: 0 8px 20px var(--primary-glow);
+  transform: translateY(-2px);
+}
+
+.count-number {
+  font-size: 1.65rem;
+  font-weight: 800;
+  color: var(--primary-hover);
+  font-variant-numeric: tabular-nums;
+}
+
+.count-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+/* Tombol */
 .btn {
   appearance: none;
   border: none;
@@ -229,12 +286,7 @@ body {
   border-color: var(--border);
 }
 
-.btn-large {
-  width: 100%;
-  padding: 14px 24px;
-  font-size: 1rem;
-}
-
+/* Quiz Screen */
 .quiz-topbar {
   display: flex;
   flex-wrap: wrap;
@@ -287,7 +339,6 @@ body {
 
 .progress-fill {
   height: 100%;
-  width: 10%;
   background: linear-gradient(90deg, var(--primary), var(--primary-hover));
   border-radius: 999px;
   transition: width 0.25s ease;
@@ -302,7 +353,7 @@ body {
 }
 
 .question-expression {
-  font-size: clamp(2rem, 6vw, 2.85rem);
+  font-size: clamp(2.25rem, 6vw, 3.1rem);
   font-weight: 800;
   letter-spacing: 0.02em;
   font-variant-numeric: tabular-nums;
@@ -371,6 +422,7 @@ body {
   justify-content: center;
 }
 
+/* Result Screen */
 .result-header {
   display: flex;
   align-items: flex-start;
@@ -465,7 +517,7 @@ body {
 .review-index {
   color: var(--text-muted);
   font-size: 0.8rem;
-  min-width: 22px;
+  min-width: 26px;
 }
 
 .review-question {
@@ -519,15 +571,89 @@ body {
   border: 0;
 }
 
-@media (max-width: 540px) {
+/* Grid Level Prisma (1 - 10) */
+.level-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.level-card {
+  appearance: none;
+  font-family: inherit;
+  color: var(--text);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 15px 16px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  transition: border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease, transform 0.12s ease;
+}
+
+.level-card:hover:not(:disabled) {
+  border-color: var(--primary-hover);
+  background: rgba(99, 102, 241, 0.16);
+  box-shadow: 0 8px 20px var(--primary-glow);
+  transform: translateY(-2px);
+}
+
+.level-card.is-disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.level-number {
+  font-weight: 800;
+  font-size: 1rem;
+  color: var(--primary-hover);
+}
+
+.level-card.is-disabled .level-number {
+  color: var(--text-muted);
+}
+
+.level-status {
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--bg-accent);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+}
+
+.level-card:not(.is-disabled) .level-status {
+  color: var(--success);
+  background: var(--success-bg);
+  border-color: rgba(34, 197, 94, 0.3);
+}
+
+/* Penyesuaian ukuran font untuk soal berantai panjang */
+.question-expression.is-chained {
+  font-size: clamp(1.5rem, 4.2vw, 2.2rem);
+}
+
+@media (max-width: 580px) {
   .card {
     padding: 18px;
   }
 
-  .mode-grid,
+  .level-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .menu-grid,
   .stats-grid,
   .result-actions {
     grid-template-columns: 1fr;
+  }
+
+  .count-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .answer-form {

@@ -1,0 +1,16 @@
+# Dependencies
+node_modules/
+
+# Production build
+dist/
+
+# Environment variables
+.env
+.env.local
+
+# Vercel
+.vercel
+
+# Logs & OS files
+npm-debug.log*
+.DS_Store
