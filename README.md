@@ -4,7 +4,7 @@ Aplikasi web interaktif untuk melatih kecepatan dan ketepatan berhitung matemati
 
 ## Fitur Utama
 
-- **5 Mode Operasi Hitung:**
+- **5 Mode Operasi Hitung :** 
   - **Penjumlahan (`+`)**: dua bilangan acak pada rentang `25–499`.
   - **Pengurangan (`−`)**: bilangan acak `25–999` dan `15–999` dengan pengurutan otomatis sehingga hasil selalu non-negatif.
   - **Perkalian (`×`)**: bilangan 3 digit (`100–999`) × 2 digit (`10–99`).
